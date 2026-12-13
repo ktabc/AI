@@ -1,0 +1,76 @@
+ Q1
+word = "python" 
+guessed = "" 
+attempts = 6 
+ 
+while attempts > 0: 
+    display = "" 
+ 
+    for ch in word: 
+        if ch in guessed: 
+            display += ch + " " 
+        else: 
+            display += "_ " 
+ 
+    print("\nWord:", display) 
+ 
+    if all(ch in guessed for ch in word): 
+        print("Congratulations! You won.") 
+        break 
+ 
+    guess = input("Enter a single alphabet: ").lower() 
+ 
+    if len(guess) != 1 or not guess.isalpha(): 
+        print("Please enter a single alphabet.") 
+        continue 
+ 
+    if guess in guessed: 
+        print("Already guessed!") 
+        continue 
+ 
+    guessed += guess 
+ 
+    if guess in word: 
+        print("Correct guess!") 
+    else: 
+        attempts -= 1 
+        print("Wrong guess! Attempts left:", attempts) 
+ 
+if attempts == 0: 
+    print("Game Over! The word was:", word) 
+
+Q2 
+graph = { 
+    1: [2, 3], 
+    2: [1, 4, 5], 
+    3: [1, 6, 7], 
+    4: [2, 8], 
+    5: [2, 8], 
+    6: [3, 8], 
+    7: [3, 8], 
+    8: [4, 5, 6, 7] 
+} 
+ 
+visited = set() 
+queue = [[1]] 
+ 
+start = 1 
+goal = 8 
+ 
+while queue: 
+    path = queue.pop(0) 
+    node = path[-1] 
+ 
+    if node == goal: 
+        print("Path found:", path) 
+        break 
+ 
+    if node not in visited: 
+        visited.add(node) 
+ 
+        for neighbour in graph[node]: 
+            if neighbour not in visited: 
+                new_path = path + [neighbour] 
+                queue.append(new_path) 
+else: 
+    print("Path not found") 
