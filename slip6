@@ -1,0 +1,62 @@
+Q1 
+ 
+import nltk 
+from nltk.corpus import stopwords 
+from nltk.tokenize import word_tokenize 
+ 
+nltk.download('punkt') 
+nltk.download('punkt_tab') 
+nltk.download('stopwords') 
+ 
+file = open("input.txt", "r") 
+text = file.read() 
+file.close() 
+ 
+words = word_tokenize(text) 
+ 
+stop_words = set(stopwords.words('english')) 
+ 
+result = [] 
+ 
+for word in words: 
+    if word.lower() not in stop_words: 
+        result.append(word) 
+ 
+print("Original Text:", text) 
+print("After Removing Stop Words:") 
+print(" ".join(result)) 
+Q2 
+ 
+graph = { 
+    1: [2, 3, 4], 
+    2: [1, 4, 5], 
+    3: [1, 4], 
+    4: [1, 2, 3, 7], 
+    5: [2, 6, 7], 
+    6: [5, 7], 
+    7: [4, 5, 6] 
+} 
+ 
+visited = set() 
+queue = [[1]] 
+ 
+start = 1 
+goal = 8 
+ 
+while queue: 
+    path = queue.pop(0) 
+    node = path[-1] 
+ 
+    if node == goal: 
+        print("Path found:", path) 
+        break 
+ 
+    if node not in visited: 
+        visited.add(node) 
+ 
+        for neighbour in graph[node]: 
+            if neighbour not in visited: 
+                new_path = path + [neighbour] 
+                queue.append(new_path) 
+else: 
+    print("Path not found") 
