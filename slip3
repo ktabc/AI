@@ -1,0 +1,44 @@
+Q1 
+import string 
+text = input("Enter a string: ") 
+result = "" 
+for char in text: 
+    if char not in string.punctuation: 
+        result = result + char 
+print("String after removing punctuations:", result) 
+
+
+Q2 
+graph = { 
+    1: [2, 3, 4], 
+    2: [1, 4, 5], 
+    3: [1, 4], 
+    4: [1, 2, 3, 7], 
+    5: [2, 6, 7], 
+    6: [5, 7], 
+    7: [4, 5, 6] 
+} 
+ 
+visited = set() 
+path = [] 
+ 
+def dfs(node, goal): 
+    visited.add(node) 
+    path.append(node) 
+ 
+    if node == goal: 
+        return True 
+ 
+    for neighbour in graph[node]: 
+        if neighbour not in visited: 
+            if dfs(neighbour, goal): 
+                return True 
+ 
+    path.pop() 
+    return False 
+start = 2 
+goal = 7 
+if dfs(start, goal): 
+    print("Path found:", path) 
+else: 
+    print("Path not found") 
