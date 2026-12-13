@@ -1,0 +1,56 @@
+Q1
+print("Welcome to College Information Chatbot")
+
+print("Hello! I am College Chatbot.")
+
+while True:
+    print("\n1. College Name")
+    print("2. Courses")
+    print("3. Facilities")
+    print("4. Library")
+    print("5. Contact")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("College Name: ABC College")
+
+    elif choice == "2":
+        print("Courses: BCA, BCS, MCS, MSc Computer Science")
+
+    elif choice == "3":
+        print("Facilities: Computer Lab, WiFi, Sports")
+
+    elif choice == "4":
+        print("Library: Books, Journals and Newspapers")
+
+    elif choice == "5":
+        print("Contact: college@gmail.com")
+
+    elif choice == "6":
+        print("Thank you for using College Chatbot!")
+        break
+
+    else:
+        print("Invalid Choice!")
+
+
+Q2
+def minimax(depth, node, is_max, scores, max_depth):
+    if depth == max_depth:
+        return scores[node]
+    if is_max:
+        return max(
+            minimax(depth + 1, node * 2, False, scores, max_depth),
+            minimax(depth + 1, node * 2 + 1, False, scores, max_depth)
+        )
+    else:
+        return min(
+            minimax(depth + 1, node * 2, True, scores, max_depth),
+            minimax(depth + 1, node * 2 + 1, True, scores, max_depth)
+        )
+scores = [3, 5, 2, 9, 12, 5, 23, 23]
+max_depth = 3
+result = minimax(0, 0, True, scores, max_depth)
+print("The optimal value is:", result)
