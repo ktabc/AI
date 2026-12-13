@@ -1,0 +1,90 @@
+Q1
+import random
+
+words = ["python", "computer", "science", "program"]
+
+word = random.choice(words)
+guessed = ""
+turns = 6
+
+print("Welcome to Hangman Game!")
+
+while turns > 0:
+    failed = 0
+
+    for char in word:
+        if char in guessed:
+            print(char, end=" ")
+        else:
+            print("_", end=" ")
+            failed += 1
+
+    if failed == 0:
+        print("\nCongratulations! You Won!")
+        break
+
+    guess = input("\nGuess a letter: ")
+
+    if guess in guessed:
+        print("You already guessed this letter!")
+        continue
+
+    guessed += guess
+
+    if guess not in word:
+        turns -= 1
+        print("Wrong Guess!")
+        print("Remaining turns:", turns)
+
+if turns == 0:
+    print("You Lost!")
+    print("The word was:", word)
+
+Q2
+import heapq
+
+graph = {
+    'A': [('B', 2), ('E', 3)],
+    'B': [('A', 2), ('C', 1), ('F', 9)],
+    'C': [('B', 1)],
+    'E': [('A', 3), ('D', 6)],
+    'D': [('E', 6), ('F', 1)],
+    'F': [('B', 9), ('D', 1)]
+}
+
+h = {
+    'A': 11,
+    'B': 6,
+    'C': 99,
+    'D': 1,
+    'E': 7,
+    'F': 0
+}
+
+def astar(start, goal):
+    pq = [(h[start], 0, start, [start])]
+    visited = set()
+
+    while pq:
+        f, g, node, path = heapq.heappop(pq)
+
+        if node == goal:
+            print("Shortest Path:", path)
+            print("Total Cost:", g)
+            return
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+
+        for neighbour, cost in graph[node]:
+            if neighbour not in visited:
+                new_g = g + cost
+                new_f = new_g + h[neighbour]
+
+                heapq.heappush(
+                    pq, (new_f, new_g, neighbour, path + [neighbour])
+                )
+
+astar('A', 'F')
