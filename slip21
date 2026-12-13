@@ -1,0 +1,41 @@
+Q1
+import string
+
+text = input("Enter a string: ")
+
+result = ""
+
+for char in text:
+    if char not in string.punctuation:
+        result = result + char
+
+print("String after removing punctuation:")
+print(result)
+
+Q2
+from itertools import permutations
+
+digits = range(10)
+
+for G, O, T, U in permutations(digits, 4):
+
+    if G == 0 or T == 0 or O == 0:
+        continue
+
+    GO = G * 10 + O
+    TO = T * 10 + O
+    OUT = O * 100 + U * 10 + T
+
+    if GO + TO == OUT:
+        print("G =", G)
+        print("O =", O)
+        print("T =", T)
+        print("U =", U)
+
+        print("GO =", GO)
+        print("TO =", TO)
+        print("OUT =", OUT)
+
+        print("Solution:", GO, "+", TO, "=", OUT)
+
+      
