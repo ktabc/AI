@@ -1,0 +1,73 @@
+Q1 
+ 
+def means_ends_analysis(start, goal): 
+    current = list(start) 
+ 
+    print("Initial String:", "".join(current)) 
+ 
+    for i in range(min(len(current), len(goal))): 
+        if current[i] != goal[i]: 
+            current[i] = goal[i] 
+            print("Step:", "".join(current)) 
+ 
+    while len(current) > len(goal): 
+        current.pop() 
+        print("Step:", "".join(current)) 
+ 
+    while len(current) < len(goal): 
+        current.append(goal[len(current)]) 
+        print("Step:", "".join(current)) 
+ 
+    print("Final String:", "".join(current)) 
+ 
+start = input("Enter starting string: ") 
+goal = input("Enter goal string: ") 
+ 
+means_ends_analysis(start, goal) 
+ 
+Q2 
+ 
+from collections import deque 
+ 
+def water_jug(): 
+    capacity_a = 4 
+    capacity_b = 3 
+    target = 2 
+ 
+    queue = deque([((0, 0), [(0, 0)])]) 
+    visited = set() 
+ 
+    while queue: 
+        (a, b), path = queue.popleft() 
+ 
+        if (a, b) in visited: 
+            continue 
+ 
+        visited.add((a, b)) 
+ 
+        if b == target: 
+            return path 
+ 
+        states = [ 
+            (a, capacity_b), 
+            (min(capacity_a, a + b), max(0, b - (capacity_a - a))), 
+            (capacity_a, b), 
+            (max(0, a - (capacity_b - b)), min(capacity_b, a + b)), 
+            (0, b), 
+            (a, 0) 
+        ] 
+ 
+        for state in states: 
+            if state not in visited: 
+                queue.append((state, path + [state])) 
+ 
+    return None 
+ 
+result = water_jug() 
+ 
+if result: 
+    print("Solution Steps:") 
+    for a, b in result: 
+        print("Jug A:", a, "Jug B:", b) 
+else: 
+    print("Solution not found")
