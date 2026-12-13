@@ -1,0 +1,130 @@
+ 
+import heapq 
+ 
+start = (1, 2, 3, 
+         4, 0, 6, 
+         7, 5, 8) 
+ 
+goal = (1, 2, 3, 
+        4, 5, 6, 
+        7, 8, 0) 
+ 
+def heuristic(state): 
+    distance = 0 
+ 
+    for i in range(9): 
+        if state[i] != 0: 
+            goal_pos = goal.index(state[i]) 
+            distance += abs(i // 3 - goal_pos // 3) 
+            distance += abs(i % 3 - goal_pos % 3) 
+ 
+    return distance 
+ 
+def get_neighbors(state): 
+    neighbors = [] 
+    pos = state.index(0) 
+    row, col = divmod(pos, 3) 
+ 
+    moves = [(-1, 0), (1, 0), (0, -1), (0, 1)] 
+ 
+    for dr, dc in moves: 
+        r, c = row + dr, col + dc 
+ 
+        if 0 <= r < 3 and 0 <= c < 3: 
+            new_pos = r * 3 + c 
+            new_state = list(state) 
+ 
+            new_state[pos], new_state[new_pos] = ( 
+                new_state[new_pos], new_state[pos] 
+            ) 
+ 
+            neighbors.append(tuple(new_state)) 
+ 
+    return neighbors 
+ 
+def astar(start): 
+    pq = [(heuristic(start), 0, start, [start])] 
+    visited = set() 
+ 
+    while pq: 
+        f, g, state, path = heapq.heappop(pq) 
+ 
+        if state == goal: 
+            return path 
+ 
+        if state in visited: 
+            continue 
+ 
+        visited.add(state) 
+ 
+        for next_state in get_neighbors(state): 
+            if next_state not in visited: 
+                new_g = g + 1 
+                new_f = new_g + heuristic(next_state) 
+ 
+                heapq.heappush( 
+                    pq, (new_f, new_g, next_state, 
+                         path + [next_state]) 
+                ) 
+ 
+    return None 
+ 
+path = astar(start) 
+ 
+if path: 
+    print("Solution found:") 
+    for state in path: 
+        for i in range(0, 9, 3): 
+            print(state[i:i+3]) 
+        print() 
+else: 
+    print("No solution found") 
+Q2 
+ 
+from collections import deque 
+ 
+capacity_a = 5 
+capacity_b = 7 
+target = 4 
+ 
+def water_jug(): 
+    queue = deque([(0, 0, [])]) 
+    visited = set() 
+ 
+    while queue: 
+        a, b, path = queue.popleft() 
+ 
+        if (a, b) in visited: 
+            continue 
+ 
+        visited.add((a, b)) 
+        path = path + [(a, b)] 
+ 
+        if b == target: 
+            return path 
+ 
+        states = [ 
+            (capacity_a, b), 
+            (a, capacity_b), 
+            (0, b), 
+            (a, 0), 
+            (a - min(a, capacity_b - b), 
+             b + min(a, capacity_b - b)), 
+            (a + min(b, capacity_a - a), 
+             b - min(b, capacity_a - a)) 
+        ] 
+ 
+        for state in states: 
+            if state not in visited: 
+                queue.append((state[0], state[1], path)) 
+ 
+    return None 
+ 
+result = water_jug() 
+ 
+if result: 
+    print("Solution Steps:") 
+    for step in result: 
+        print("Jug A:", step[0], "Jug B:", step[1]) 
+else: 
+    print("Solution not found") 
