@@ -1,0 +1,78 @@
+
+Q1 
+class MonkeyBanana: 
+    def __init__(self): 
+        self.monkey = "door" 
+        self.box = "middle" 
+        self.banana = "middle" 
+        self.box_position = "middle" 
+        self.has_banana = False 
+ 
+    def move_to_box(self): 
+        self.monkey = self.box_position 
+        print("Monkey moves to the box") 
+ 
+    def push_box(self): 
+        self.box_position = self.banana 
+        self.monkey = self.banana 
+        print("Monkey pushes the box below the banana") 
+ 
+    def climb_box(self): 
+        print("Monkey climbs on the box") 
+ 
+    def grab_banana(self): 
+        self.has_banana = True 
+        print("Monkey grabs the banana") 
+ 
+    def solve(self): 
+        self.move_to_box() 
+        self.push_box() 
+        self.climb_box() 
+        self.grab_banana() 
+ 
+        if self.has_banana: 
+            print("Monkey got the banana successfully") 
+ 
+ 
+game = MonkeyBanana() 
+game.solve() 
+ 
+Q2 
+graph = { 
+    'A': ['B', 'C'], 
+    'B': ['D', 'E'], 
+    'C': ['F', 'G'], 
+    'D': [], 
+    'E': [], 
+    'F': [], 
+    'G': [] 
+} 
+ 
+ 
+def dls(node, goal, depth): 
+    print(node, end=" ") 
+ 
+    if node == goal: 
+        return True 
+ 
+    if depth <= 0: 
+        return False 
+ 
+    for child in graph[node]: 
+        if dls(child, goal, depth - 1): 
+            return True 
+ 
+    return False 
+ 
+ 
+def iddfs(start, goal, max_depth): 
+    for depth in range(max_depth + 1): 
+        print("\nDepth:", depth) 
+        if dls(start, goal, depth): 
+            print("\nGoal node found:", goal) 
+            return 
+ 
+    print("\nGoal node not found") 
+ 
+ 
+iddfs('A', 'G', 5) 
