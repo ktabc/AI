@@ -1,0 +1,59 @@
+Q1
+def alphabeta(node, depth, alpha, beta, maximizing):
+
+    if isinstance(node, int):
+        return node
+
+    if maximizing:
+        value = float('-inf')
+
+        for child in node:
+            value = max(value, alphabeta(child, depth + 1,
+                                         alpha, beta, False))
+            alpha = max(alpha, value)
+
+            if beta <= alpha:
+                break
+
+        return value
+
+    else:
+        value = float('inf')
+
+        for child in node:
+            value = min(value, alphabeta(child, depth + 1,
+                                         alpha, beta, True))
+            beta = min(beta, value)
+
+            if beta <= alpha:
+                break
+
+        return value
+
+
+tree = [
+    [[3, 5], [6, 9]],
+    [[1, 2], [0, -1]]
+]
+
+result = alphabeta(tree, 0, float('-inf'),
+                   float('inf'), True)
+
+print("Optimal Value:", result)
+
+Q2
+from itertools import permutations
+letters = 'SENDMORY'
+for p in permutations(range(10), 8):
+    S, E, N, D, M, O, R, Y = p
+    if S == 0 or M == 0:
+        continue
+    SEND = S*1000 + E*100 + N*10 + D
+    MORE = M*1000 + O*100 + R*10 + E
+    MONEY = M*10000 + O*1000 + N*100 + E*10 + Y
+    if SEND + MORE == MONEY:
+        print("SEND =", SEND)
+        print("MORE =", MORE)
+        print("MONEY =", MONEY)
+        print("Solution:", SEND, "+", MORE, "=", MONEY)
+        break
