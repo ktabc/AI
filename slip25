@@ -1,0 +1,86 @@
+Q1
+print("Welcome to College Information Chatbot")
+
+while True:
+    print("\n1. College Name")
+    print("2. Courses")
+    print("3. Facilities")
+    print("4. Library")
+    print("5. Contact")
+    print("6. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("College Name: ABC College")
+
+    elif choice == "2":
+        print("Courses: BCA, BCS, MCS, MSc Computer Science")
+
+    elif choice == "3":
+        print("Facilities: Computer Lab, WiFi, Sports")
+
+    elif choice == "4":
+        print("Library: Books, Journals and Newspapers")
+
+    elif choice == "5":
+        print("Contact: college@gmail.com")
+
+    elif choice == "6":
+        print("Thank you for using College Chatbot!")
+        break
+
+    else:
+        print("Invalid Choice!")
+
+
+Q2
+from heapq import heappush, heappop
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+def heuristic(state):
+    distance = 0
+    for i in range(9):
+        if state[i] != 0:
+            goal_pos = state[i] - 1
+            distance += abs(i // 3 - goal_pos // 3)
+            distance += abs(i % 3 - goal_pos % 3)
+    return distance
+def solve(start):
+    pq = []
+    heappush(pq, (heuristic(start), 0, start, []))
+    visited = set()
+    while pq:
+        f, g, state, path = heappop(pq)
+        if state == goal:
+            path.append(state)
+            for step in path:
+                print(step[0:3])
+                print(step[3:6])
+                print(step[6:9])
+                print()
+            return
+        if state in visited:
+            continue
+        visited.add(state)
+        zero = state.index(0)
+        moves = []
+        if zero >= 3:
+            moves.append(zero - 3)
+        if zero < 6:
+            moves.append(zero + 3)
+        if zero % 3 != 0:
+            moves.append(zero - 1)
+        if zero % 3 != 2:
+            moves.append(zero + 1)
+        for move in moves:
+            new_state = list(state)
+            new_state[zero], new_state[move] = new_state[move], new_state[zero]
+            new_state = tuple(new_state)
+            if new_state not in visited:
+                heappush(pq, (g + 1 + heuristic(new_state),
+                              g + 1, new_state, path + [state]))
+start = (1, 2, 3,
+         4, 0, 6,
+         7, 5, 8)
+
+solve(start)
